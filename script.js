@@ -22,13 +22,15 @@ const sons = {
 const couleurs = ["jaune", "bleu", "rouge", "vert"];
 
 
-let couleurDemandee;
-
-
 function demarrerTour() {
     couleurDemandee = couleurs[Math.floor(Math.random() * couleurs.length)];
     sons[couleurDemandee].play();
 }
+
+figureJaune.onclick = () => verifierReponse("jaune");
+figureBleu.onclick = () => verifierReponse("bleu");
+figureRouge.onclick = () => verifierReponse("rouge");
+figureVert.onclick = () => verifierReponse("vert");
 
 
 function verifierReponse(couleurCliquee) {
@@ -53,13 +55,6 @@ function melangerPositions() {
         main.appendChild(main.children[Math.random() * i | 0]);
     }
 }
-
-
-figureJaune.onclick = () => verifierReponse("jaune");
-figureBleu.onclick = () => verifierReponse("bleu");
-figureRouge.onclick = () => verifierReponse("rouge");
-figureVert.onclick = () => verifierReponse("vert");
-
 
 window.onload = () => {
     demarrerTour();
